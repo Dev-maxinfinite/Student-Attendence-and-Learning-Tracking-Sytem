@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Master - Class 5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF5858 0%, #F09819 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .question-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <a href="/class_games/class5" class="btn btn-light mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Class 5 Games
+        </a>
+
+        <div class="game-container">
+            <h1 class="display-5 fw-bold text-center text-primary">📖 Grammar Master - Class 5</h1>
+            <p class="lead text-center">Master advanced grammar concepts and writing skills!</p>
+
+            <div class="row">
+                <!-- Grammar Topics -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>📝 Tenses Practice</h4>
+                            <p>Practice past, present, and future tenses</p>
+                            <button class="btn btn-outline-primary" onclick="showGrammarLesson('tenses')">Learn</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>🔤 Active & Passive Voice</h4>
+                            <p>Convert between active and passive voice</p>
+                            <button class="btn btn-outline-success" onclick="showGrammarLesson('voice')">Learn</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>📚 Direct & Indirect Speech</h4>
+                            <p>Learn reported speech rules</p>
+                            <button class="btn btn-outline-info" onclick="showGrammarLesson('speech')">Learn</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>🎯 Prepositions</h4>
+                            <p>Master preposition usage</p>
+                            <button class="btn btn-outline-warning" onclick="showGrammarLesson('prepositions')">Learn</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grammar Content Area -->
+            <div id="grammarContent" class="mt-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="text-center">Welcome to Grammar Master!</h4>
+                        <p class="text-center">Select a topic from above to start learning advanced English grammar.</p>
+                        <div class="text-center" style="font-size: 4rem;">📚</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grammar Quiz -->
+            <div class="mt-5">
+                <h3 class="text-center">🧠 Grammar Challenge</h3>
+                <div class="question-box">
+                    <h4 id="grammarQuestion">Choose the correct sentence:</h4>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-light btn-lg w-100 mb-2 text-start" onclick="checkGrammarAnswer(0)">
+                            A. She go to school every day.
+                        </button>
+                        <button class="btn btn-outline-light btn-lg w-100 mb-2 text-start" onclick="checkGrammarAnswer(1)">
+                            B. She goes to school every day.
+                        </button>
+                        <button class="btn btn-outline-light btn-lg w-100 mb-2 text-start" onclick="checkGrammarAnswer(2)">
+                            C. She going to school every day.
+                        </button>
+                        <button class="btn btn-outline-light btn-lg w-100 text-start" onclick="checkGrammarAnswer(3)">
+                            D. She gone to school every day.
+                        </button>
+                    </div>
+                </div>
+                <div id="grammarResult" class="mt-3 text-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const grammarLessons = {
+            tenses: {
+                title: "📝 Tenses Master",
+                content: `
+                    <h4>Three Main Tenses:</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>🕐 Past Tense</h5>
+                                    <p><strong>Examples:</strong></p>
+                                    <ul>
+                                        <li>I <em>played</em> football yesterday.</li>
+                                        <li>She <em>ate</em> an apple.</li>
+                                        <li>They <em>went</em> to the park.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>⏰ Present Tense</h5>
+                                    <p><strong>Examples:</strong></p>
+                                    <ul>
+                                        <li>I <em>play</em> football daily.</li>
+                                        <li>She <em>eats</em> an apple.</li>
+                                        <li>They <em>go</em> to school.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>🔮 Future Tense</h5>
+                                    <p><strong>Examples:</strong></p>
+                                    <ul>
+                                        <li>I <em>will play</em> football tomorrow.</li>
+                                        <li>She <em>will eat</em> an apple.</li>
+                                        <li>They <em>will go</em> to the market.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            voice: {
+                title: "🔤 Active & Passive Voice",
+                content: `
+                    <h4>Voice Conversion</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>🎯 Active Voice</h5>
+                                    <p>Subject does the action</p>
+                                    <p><strong>Structure:</strong> Subject + Verb + Object</p>
+                                    <p><em>Example:</em> The cat chased the mouse.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>🎧 Passive Voice</h5>
+                                    <p>Subject receives the action</p>
+                                    <p><strong>Structure:</strong> Object + was/were + Verb³ + by + Subject</p>
+                                    <p><em>Example:</em> The mouse was chased by the cat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            speech: {
+                title: "📚 Direct & Indirect Speech",
+                content: `
+                    <h4>Reported Speech Rules</h4>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Direct Speech</th>
+                                <th>Indirect Speech</th>
+                                <th>Change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>"I am happy," she said.</td>
+                                <td>She said that she was happy.</td>
+                                <td>am → was</td>
+                            </tr>
+                            <tr>
+                                <td>"We play football," they said.</td>
+                                <td>They said that they played football.</td>
+                                <td>play → played</td>
+                            </tr>
+                            <tr>
+                                <td>"I will come," he said.</td>
+                                <td>He said that he would come.</td>
+                                <td>will → would</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `
+            },
+            prepositions: {
+                title: "🎯 Prepositions Master",
+                content: `
+                    <h4>Common Prepositions</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>📍 Place</h5>
+                            <ul>
+                                <li>in the box</li>
+                                <li>on the table</li>
+                                <li>at school</li>
+                                <li>under the bed</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>🕐 Time</h5>
+                            <ul>
+                                <li>at 5 o'clock</li>
+                                <li>on Monday</li>
+                                <li>in July</li>
+                                <li>during lunch</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>🎯 Movement</h5>
+                            <ul>
+                                <li>to school</li>
+                                <li>from home</li>
+                                <li>into the room</li>
+                                <li>across the road</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const grammarQuiz = [
+            {
+                question: "Choose the correct sentence:",
+                options: [
+                    "She go to school every day.",
+                    "She goes to school every day.",
+                    "She going to school every day.",
+                    "She gone to school every day."
+                ],
+                answer: 1,
+                explanation: "With singular subjects (she/he/it), we use verb + s: 'She goes'"
+            },
+            {
+                question: "Convert to passive voice: 'The boy kicked the ball.'",
+                options: [
+                    "The ball was kicked by the boy.",
+                    "The ball is kicked by the boy.",
+                    "The ball kicked the boy.",
+                    "The boy was kicked by the ball."
+                ],
+                answer: 0,
+                explanation: "Passive voice: Object + was/were + past participle + by + subject"
+            },
+            {
+                question: "Which sentence is in future tense?",
+                options: [
+                    "I am playing football.",
+                    "I played football.",
+                    "I will play football.",
+                    "I play football."
+                ],
+                answer: 2,
+                explanation: "'Will play' indicates future tense"
+            }
+        ];
+
+        let currentGrammarIndex = 0;
+
+        function showGrammarLesson(topic) {
+            const lesson = grammarLessons[topic];
+            document.getElementById('grammarContent').innerHTML = `
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="text-center">${lesson.title}</h3>
+                        ${lesson.content}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkGrammarAnswer(selectedIndex) {
+            const currentQuiz = grammarQuiz[currentGrammarIndex];
+            const resultDiv = document.getElementById('grammarResult');
+            
+            if (selectedIndex === currentQuiz.answer) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        ✅ <strong>Correct!</strong> ${currentQuiz.explanation}
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        ❌ <strong>Incorrect!</strong> ${currentQuiz.explanation}
+                    </div>
+                `;
+            }
+            
+            // Move to next question
+            setTimeout(() => {
+                currentGrammarIndex = (currentGrammarIndex + 1) % grammarQuiz.length;
+                document.getElementById('grammarQuestion').textContent = grammarQuiz[currentGrammarIndex].question;
+                
+                // Update options
+                const options = document.querySelectorAll('.question-box .btn');
+                options.forEach((btn, index) => {
+                    btn.textContent = `${String.fromCharCode(65 + index)}. ${grammarQuiz[currentGrammarIndex].options[index]}`;
+                });
+                
+                resultDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Initialize first grammar lesson
+        showGrammarLesson('tenses');
+    </script>
+</body>
+</html>

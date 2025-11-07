@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Challenge - Class 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #A8FF78 0%, #78FFD6 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .question-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .question-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .option-btn {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        .score-board {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <a href="/class_games/class2" class="btn btn-light mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Class 2 Games
+        </a>
+
+        <div class="game-container text-center">
+            <h1 class="display-5 fw-bold text-success">➖ Class 2 Math Challenge</h1>
+            <p class="lead">Solve subtraction and addition problems with bigger numbers!</p>
+
+            <!-- Student Info -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="number" class="form-control" id="studentId" placeholder="Enter Student ID">
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" id="studentName" placeholder="Enter Your Name">
+                </div>
+            </div>
+
+            <!-- Score Board -->
+            <div class="score-board">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Score: <span id="score">0</span></h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Level: <span id="level">1</span></h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Time: <span id="timer">60</span>s</h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="question-box">
+                <h4>Solve this Math Problem:</h4>
+                <div class="question-text" id="question">
+                    25 - 12 = ?
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options-grid" id="optionsContainer">
+                <!-- Options will be generated here -->
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedback" class="text-center mb-3" style="min-height: 50px;"></div>
+
+            <!-- Controls -->
+            <div class="text-center">
+                <button class="btn btn-success btn-lg" onclick="nextQuestion()" id="nextBtn" style="display: none;">
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="startGame()" id="startBtn">
+                    Start Game <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let currentLevel = 1;
+        let timeLeft = 60;
+        let timerInterval;
+        let currentQuestion = {};
+        let gameStarted = false;
+
+        const mathQuestions = [
+            { question: "25 - 12 = ?", options: ["13", "14", "15", "16"], answer: 0 },
+            { question: "18 + 7 = ?", options: ["24", "25", "26", "27"], answer: 1 },
+            { question: "30 - 15 = ?", options: ["10", "15", "20", "25"], answer: 1 },
+            { question: "22 + 18 = ?", options: ["38", "39", "40", "41"], answer: 2 },
+            { question: "45 - 20 = ?", options: ["20", "25", "30", "35"], answer: 1 },
+            { question: "17 + 13 = ?", options: ["28", "29", "30", "31"], answer: 2 },
+            { question: "50 - 25 = ?", options: ["20", "25", "30", "35"], answer: 1 },
+            { question: "33 + 17 = ?", options: ["48", "49", "50", "51"], answer: 2 },
+            { question: "28 - 14 = ?", options: ["12", "13", "14", "15"], answer: 2 },
+            { question: "19 + 21 = ?", options: ["38", "39", "40", "41"], answer: 2 }
+        ];
+
+        function startGame() {
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            if (!studentId || !studentName) {
+                alert('Please enter your Student ID and Name to start the game!');
+                return;
+            }
+
+            gameStarted = true;
+            currentScore = 0;
+            currentLevel = 1;
+            timeLeft = 60;
+            
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('score').textContent = currentScore;
+            document.getElementById('level').textContent = currentLevel;
+            
+            startTimer();
+            generateQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function generateQuestion() {
+            const randomIndex = Math.floor(Math.random() * mathQuestions.length);
+            currentQuestion = mathQuestions[randomIndex];
+            
+            document.getElementById('question').textContent = currentQuestion.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('feedback').innerHTML = '';
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (!gameStarted) return;
+            
+            const options = document.querySelectorAll('.option-btn');
+            const correctIndex = currentQuestion.answer;
+            
+            options.forEach((btn, index) => {
+                if (index === correctIndex) {
+                    btn.classList.add('correct');
+                    btn.style.background = '#28a745';
+                    btn.style.color = 'white';
+                }
+                if (index === selectedIndex && index !== correctIndex) {
+                    btn.classList.add('wrong');
+                    btn.style.background = '#dc3545';
+                    btn.style.color = 'white';
+                }
+                btn.disabled = true;
+            });
+            
+            if (selectedIndex === correctIndex) {
+                currentScore += 10;
+                document.getElementById('score').textContent = currentScore;
+                document.getElementById('feedback').innerHTML = 
+                    '<div class="alert alert-success">✅ Correct! Great job!</div>';
+                
+                if (currentScore % 30 === 0) {
+                    currentLevel++;
+                    document.getElementById('level').textContent = currentLevel;
+                    document.getElementById('feedback').innerHTML += 
+                        '<div class="alert alert-info">🎉 Level Up! You reached level ' + currentLevel + '!</div>';
+                }
+            } else {
+                document.getElementById('feedback').innerHTML = 
+                    '<div class="alert alert-danger">❌ Incorrect. Try again!</div>';
+            }
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            generateQuestion();
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            gameStarted = false;
+            
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            fetch('/save_game_score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    student_id: studentId,
+                    name: studentName,
+                    class: 'Class 2',
+                    game: 'Math Challenge',
+                    subject: 'Mathematics',
+                    score: currentScore,
+                    level: currentLevel,
+                    time_spent: 60 - timeLeft
+                })
+            });
+            
+            document.getElementById('feedback').innerHTML = 
+                `<div class="alert alert-info text-center">
+                    <h4>Game Over!</h4>
+                    <p>Final Score: <strong>${currentScore}</strong></p>
+                    <p>Level Reached: <strong>${currentLevel}</strong></p>
+                    <p>Your score has been saved!</p>
+                    <button class="btn btn-warning" onclick="startGame()">Play Again</button>
+                </div>`;
+        }
+
+        generateQuestion();
+    </script>
+</body>
+</html>

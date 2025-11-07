@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Facts - Class 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 100%); min-height: 100vh;">
+    <div class="container py-4">
+        <a href="/class_games/class3" class="btn btn-light mb-3">Back to Class 3 Games</a>
+        
+        <div class="card">
+            <div class="card-body text-center">
+                <h1>⚗️ Science Facts Quiz</h1>
+                <p>Test your knowledge about materials and states of matter!</p>
+                
+                <div class="mb-4">
+                    <h4>Which of these is a solid?</h4>
+                    <div class="btn-group-vertical mt-3">
+                        <button class="btn btn-outline-success" onclick="checkScience('water', false)">Water</button>
+                        <button class="btn btn-outline-success" onclick="checkScience('rock', true)">Rock</button>
+                        <button class="btn btn-outline-success" onclick="checkScience('air', false)">Air</button>
+                        <button class="btn btn-outline-success" onclick="checkScience('steam', false)">Steam</button>
+                    </div>
+                </div>
+                
+                <div id="scienceResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkScience(answer, isCorrect) {
+            if (isCorrect) {
+                document.getElementById('scienceResult').innerHTML = `
+                    <div class="alert alert-success">
+                        ✅ Correct! Rock is a solid - it has fixed shape and volume!
+                    </div>
+                `;
+            } else {
+                document.getElementById('scienceResult').innerHTML = `
+                    <div class="alert alert-danger">
+                        ❌ Solids have fixed shape. Water is liquid, air and steam are gases.
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

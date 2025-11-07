@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Explorer - Class 4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .question-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .science-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 10px;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <a href="/class_games/class4" class="btn btn-light mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Class 4 Games
+        </a>
+
+        <div class="game-container text-center">
+            <h1 class="display-5 fw-bold text-danger">🔬 Science Explorer - Class 4</h1>
+            <p class="lead">Discover amazing science facts about plants, animals, and our environment!</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>🌱 Plant Life</h3>
+                            <p>Learn about photosynthesis and plant parts</p>
+                            <button class="btn btn-success" onclick="showScienceFact('plants')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>🐾 Animal World</h3>
+                            <p>Discover animal habitats and adaptations</p>
+                            <button class="btn btn-info" onclick="showScienceFact('animals')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>💧 Water Cycle</h3>
+                            <p>Understand evaporation and condensation</p>
+                            <button class="btn btn-primary" onclick="showScienceFact('water')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>⚡ Energy</h3>
+                            <p>Learn about different forms of energy</p>
+                            <button class="btn btn-warning" onclick="showScienceFact('energy')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scienceContent" class="mt-4">
+                <!-- Science content will be displayed here -->
+            </div>
+
+            <!-- Science Quiz -->
+            <div class="mt-5">
+                <h3>🧠 Science Quiz</h3>
+                <div class="question-box">
+                    <h4 id="scienceQuestion">Which part of the plant makes food?</h4>
+                    <div class="options-grid mt-3">
+                        <button class="btn btn-outline-light me-2" onclick="checkScienceAnswer('leaves')">Leaves</button>
+                        <button class="btn btn-outline-light me-2" onclick="checkScienceAnswer('roots')">Roots</button>
+                        <button class="btn btn-outline-light me-2" onclick="checkScienceAnswer('stem')">Stem</button>
+                        <button class="btn btn-outline-light" onclick="checkScienceAnswer('flowers')">Flowers</button>
+                    </div>
+                </div>
+                <div id="quizResult" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scienceFacts = {
+            plants: {
+                title: "🌱 Amazing Plant Facts",
+                content: `
+                    <h4>Photosynthesis</h4>
+                    <p>Plants make their own food using sunlight through a process called photosynthesis!</p>
+                    <p><strong>Process:</strong> Sunlight + Water + Carbon Dioxide → Food + Oxygen</p>
+                    <p><strong>Plant Parts:</strong></p>
+                    <ul>
+                        <li>🌿 Roots: Absorb water and minerals</li>
+                        <li>🎋 Stem: Supports plant and transports food</li>
+                        <li>🍃 Leaves: Make food through photosynthesis</li>
+                        <li>🌺 Flowers: Help in reproduction</li>
+                    </ul>
+                `,
+                image: "🌿"
+            },
+            animals: {
+                title: "🐾 Amazing Animal Facts",
+                content: `
+                    <h4>Animal Adaptations</h4>
+                    <p>Animals have special features to survive in their habitats!</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>🐫 Camels: Store fat in humps for desert survival</li>
+                        <li>🐧 Penguins: Thick feathers for cold weather</li>
+                        <li>🦒 Giraffes: Long necks to reach tall trees</li>
+                        <li>🐘 Elephants: Trunks to drink water and grab food</li>
+                    </ul>
+                    <p><strong>Food Chain:</strong> Plants → Herbivores → Carnivores</p>
+                `,
+                image: "🦁"
+            },
+            water: {
+                title: "💧 Water Cycle Facts",
+                content: `
+                    <h4>The Water Cycle</h4>
+                    <p>Water moves around our planet in a continuous cycle!</p>
+                    <p><strong>Stages:</strong></p>
+                    <ul>
+                        <li>💦 Evaporation: Water turns to vapor from heat</li>
+                        <li>☁️ Condensation: Vapor forms clouds</li>
+                        <li>🌧️ Precipitation: Rain, snow, or hail falls</li>
+                        <li>🏞️ Collection: Water collects in rivers, lakes, oceans</li>
+                    </ul>
+                    <p><strong>Fun Fact:</strong> The same water has been recycled for billions of years!</p>
+                `,
+                image: "🌊"
+            },
+            energy: {
+                title: "⚡ Energy Facts",
+                content: `
+                    <h4>Forms of Energy</h4>
+                    <p>Energy makes things happen and comes in different forms!</p>
+                    <p><strong>Types of Energy:</strong></p>
+                    <ul>
+                        <li>☀️ Solar Energy: From the sun</li>
+                        <li>💨 Wind Energy: From moving air</li>
+                        <li>💧 Hydro Energy: From flowing water</li>
+                        <li>🔥 Thermal Energy: From heat</li>
+                        <li>⚡ Electrical Energy: From electricity</li>
+                    </ul>
+                    <p><strong>Energy Conservation:</strong> Turn off lights when not in use!</p>
+                `,
+                image: "🔋"
+            }
+        };
+
+        const scienceQuiz = [
+            {
+                question: "Which part of the plant makes food?",
+                options: ["Leaves", "Roots", "Stem", "Flowers"],
+                answer: "leaves",
+                explanation: "Leaves make food through photosynthesis using sunlight."
+            },
+            {
+                question: "What do we call animals that eat only plants?",
+                options: ["Herbivores", "Carnivores", "Omnivores", "Insectivores"],
+                answer: "herbivores",
+                explanation: "Herbivores are animals that eat only plants."
+            },
+            {
+                question: "Which gas do plants take in for photosynthesis?",
+                options: ["Carbon Dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+                answer: "carbon dioxide",
+                explanation: "Plants take in carbon dioxide and release oxygen during photosynthesis."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function showScienceFact(topic) {
+            const fact = scienceFacts[topic];
+            document.getElementById('scienceContent').innerHTML = `
+                <div class="card">
+                    <div class="card-body text-start">
+                        <h3 class="text-center">${fact.title}</h3>
+                        <div class="text-center" style="font-size: 4rem;">${fact.image}</div>
+                        <div class="mt-3">${fact.content}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Update quiz question
+            currentQuizIndex = (currentQuizIndex + 1) % scienceQuiz.length;
+            document.getElementById('scienceQuestion').textContent = scienceQuiz[currentQuizIndex].question;
+        }
+
+        function checkScienceAnswer(answer) {
+            const currentQuiz = scienceQuiz[currentQuizIndex];
+            const resultDiv = document.getElementById('quizResult');
+            
+            if (answer === currentQuiz.answer) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        ✅ Correct! ${currentQuiz.explanation}
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        ❌ Try again! ${currentQuiz.explanation}
+                    </div>
+                `;
+            }
+            
+            // Move to next question after delay
+            setTimeout(() => {
+                currentQuizIndex = (currentQuizIndex + 1) % scienceQuiz.length;
+                document.getElementById('scienceQuestion').textContent = scienceQuiz[currentQuizIndex].question;
+                resultDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Initialize first science fact
+        showScienceFact('plants');
+    </script>
+</body>
+</html>

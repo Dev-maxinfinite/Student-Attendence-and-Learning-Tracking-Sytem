@@ -1,0 +1,14 @@
+StudentID,Name,Subject,Marks,Grade,Date,Remarks
+4,dev,English,67,C,06-11-2025,bad
+56,manish,English,89,A,06-11-2025,good
+7,raj,English,98,A+,07-11-2025,very good
+0201230137,dev,Class 5,Science,Final Exam,89,A,nice improvements,jay shri,07-11-2025,November,2025
+0201230137,dev,Class 5,Science,Final Exam,90,A+,improvemnt,durgesh,07-11-2025,November,2025
+78,aryan,Nursery,Mathematics,Class Test,45,F,no,ajay,07-11-2025,November,2025
+5,aryan,Nursery,English,Class Test,0,F,no,ajay,07-11-2025,November,2025
+123,dev,Nursery,Mathematics,Class Test,100.0,A+,excellent,nice,07-11-2025,November,2025
+421,dev,Nursery,Mathematics,Class Test,99.0,A+,ok,ajay,07-11-2025,November,2025
+123,anjani,KG,Art,Class Test,90.0,A+,hi,meheta,07-11-2025,November,2025
+456,dev,5,maths,99.0,A+,07-11-2025
+678,manish,89,hindi,89.0,A,07-11-2025
+67,dev,3,maths,89.0,A,07-11-2025

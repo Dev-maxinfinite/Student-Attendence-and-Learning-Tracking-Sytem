@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Match - Nursery Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            min-height: 100vh;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .color-card {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin: 15px;
+            cursor: pointer;
+            border: 5px solid white;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .color-card:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .object-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin: 10px;
+        }
+        .score-board {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <a href="/class_games/nursery" class="btn btn-light mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Nursery Games
+        </a>
+
+        <div class="game-container text-center">
+            <h1 class="display-4 text-primary">🎨 Color Match Game</h1>
+            <p class="lead">Click on the color that matches the object!</p>
+
+            <!-- Student Info -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="number" class="form-control form-control-lg" id="studentId" placeholder="Enter Student ID">
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control form-control-lg" id="studentName" placeholder="Enter Your Name">
+                </div>
+            </div>
+
+            <!-- Score Board -->
+            <div class="score-board">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>Score: <span id="score">0</span></h4>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Level: <span id="level">1</span></h4>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Time: <span id="timer">60</span>s</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div class="mb-4">
+                <h3>Find the color for:</h3>
+                <div id="objectDisplay" class="object-img">
+                    <!-- Object will be shown here -->
+                </div>
+                <h2 id="targetColor" style="font-weight: bold; font-size: 2.5rem;"></h2>
+            </div>
+
+            <!-- Colors Grid -->
+            <div class="colors-grid">
+                <div class="color-card" style="background: #FF6B6B;" onclick="checkColor('red')">
+                    ❤️
+                </div>
+                <div class="color-card" style="background: #4ECDC4;" onclick="checkColor('blue')">
+                    💙
+                </div>
+                <div class="color-card" style="background: #45B7D1;" onclick="checkColor('lightblue')">
+                    🦋
+                </div>
+                <div class="color-card" style="background: #96CEB4;" onclick="checkColor('green')">
+                    💚
+                </div>
+                <div class="color-card" style="background: #FFE66D;" onclick="checkColor('yellow')">
+                    💛
+                </div>
+                <div class="color-card" style="background: #FF9A8B;" onclick="checkColor('orange')">
+                    🧡
+                </div>
+                <div class="color-card" style="background: #BA68C8;" onclick="checkColor('purple')">
+                    💜
+                </div>
+                <div class="color-card" style="background: #90A4AE;" onclick="checkColor('gray')">
+                    🤍
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedback" class="mt-4" style="min-height: 80px;"></div>
+
+            <!-- Controls -->
+            <div class="mt-4">
+                <button class="btn btn-success btn-lg me-2" onclick="startGame()" id="startBtn">
+                    <i class="fas fa-play"></i> Start Game
+                </button>
+                <button class="btn btn-warning btn-lg" onclick="nextQuestion()" id="nextBtn" style="display: none;">
+                    <i class="fas fa-forward"></i> Next Color
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let currentLevel = 1;
+        let timeLeft = 60;
+        let timerInterval;
+        let gameStarted = false;
+
+        const colorObjects = [
+            { object: "🍎", color: "red", colorName: "Red" },
+            { object: "🐳", color: "blue", colorName: "Blue" },
+            { object: "🐸", color: "green", colorName: "Green" },
+            { object: "🍌", color: "yellow", colorName: "Yellow" },
+            { object: "🐙", color: "lightblue", colorName: "Light Blue" },
+            { object: "🎃", color: "orange", colorName: "Orange" },
+            { object: "🍇", color: "purple", colorName: "Purple" },
+            { object: "🐘", color: "gray", colorName: "Gray" }
+        ];
+
+        let currentObject = {};
+
+        function startGame() {
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            if (!studentId || !studentName) {
+                alert('Please enter your Student ID and Name to start the game!');
+                return;
+            }
+
+            gameStarted = true;
+            currentScore = 0;
+            currentLevel = 1;
+            timeLeft = 60;
+            
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('score').textContent = currentScore;
+            document.getElementById('level').textContent = currentLevel;
+            
+            startTimer();
+            showNextObject();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function showNextObject() {
+            const randomIndex = Math.floor(Math.random() * colorObjects.length);
+            currentObject = colorObjects[randomIndex];
+            
+            document.getElementById('objectDisplay').innerHTML = 
+                `<div style="font-size: 8rem;">${currentObject.object}</div>`;
+            document.getElementById('targetColor').textContent = currentObject.colorName;
+            document.getElementById('targetColor').style.color = currentObject.color;
+            
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('feedback').innerHTML = '';
+        }
+
+        function checkColor(selectedColor) {
+            if (!gameStarted) return;
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (selectedColor === currentObject.color) {
+                currentScore += 10;
+                document.getElementById('score').textContent = currentScore;
+                feedback.innerHTML = `
+                    <div class="alert alert-success">
+                        <h4>✅ Correct! Great job!</h4>
+                        <p>You earned 10 points!</p>
+                    </div>
+                `;
+                
+                // Level up every 30 points
+                if (currentScore % 30 === 0) {
+                    currentLevel++;
+                    document.getElementById('level').textContent = currentLevel;
+                    feedback.innerHTML += `
+                        <div class="alert alert-info">
+                            🎉 Level Up! You reached level ${currentLevel}!
+                        </div>
+                    `;
+                }
+            } else {
+                feedback.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>❌ Try again!</h4>
+                        <p>The correct color was ${currentObject.colorName}</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            showNextObject();
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            gameStarted = false;
+            
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            // Save score to database
+            fetch('/save_game_score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    student_id: studentId,
+                    name: studentName,
+                    class: 'Nursery',
+                    game: 'Color Match',
+                    subject: 'Colors',
+                    score: currentScore,
+                    level: currentLevel,
+                    time_spent: 60 - timeLeft
+                })
+            });
+            
+            document.getElementById('feedback').innerHTML = `
+                <div class="alert alert-info text-center">
+                    <h3>🎮 Game Over!</h3>
+                    <p>Final Score: <strong>${currentScore}</strong> points</p>
+                    <p>Level Reached: <strong>${currentLevel}</strong></p>
+                    <p>Your score has been saved!</p>
+                    <button class="btn btn-warning btn-lg" onclick="startGame()">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('startBtn').style.display = 'inline-block';
+        }
+
+        // Initialize first object
+        showNextObject();
+    </script>
+</body>
+</html>

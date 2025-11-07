@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Games - Student Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .back-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+        .scores-btn {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .grade-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .grade-title {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .subject-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .game-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .game-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .game-card p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+        .math { background: linear-gradient(135deg, #FF6B6B, #EE5A24); }
+        .english { background: linear-gradient(135deg, #4ECDC4, #00B894); }
+        .science { background: linear-gradient(135deg, #45B7D1, #2E86DE); }
+        .kg { background: linear-gradient(135deg, #FF9FF3, #F368E0); }
+        .nursery { background: linear-gradient(135deg, #FECA57, #FF9F43); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Educational Games Hub</h1>
+            <p>Interactive learning games for all grades and subjects</p>
+            
+            <div class="nav-buttons">
+                <a href="{{ url_for('dashboard') }}" class="nav-btn back-btn">🏠 Back to Dashboard</a>
+                <a href="{{ url_for('game_scores') }}" class="nav-btn scores-btn">🏆 View Game Scores</a>
+                <a href="{{ url_for('class_games') }}" class="nav-btn">📚 Class Games</a>
+            </div>
+        </div>
+
+        <!-- Nursery Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">🧸 Nursery Games (Ages 3-4)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('nursery_animals') }}" class="game-card nursery">
+                    <h3>🐶 Animal World</h3>
+                    <p>Learn about animals and their sounds</p>
+                </a>
+                <a href="{{ url_for('nursery_colors') }}" class="game-card nursery">
+                    <h3>🎨 Color Fun</h3>
+                    <p>Identify and match different colors</p>
+                </a>
+                <a href="{{ url_for('nursery_shapes') }}" class="game-card nursery">
+                    <h3>🔷 Shape Explorer</h3>
+                    <p>Learn basic shapes and patterns</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Kindergarten Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">👶 Kindergarten Games (Ages 4-5)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('kg_alphabets') }}" class="game-card kg">
+                    <h3>🔤 Alphabet Adventure</h3>
+                    <p>Learn ABCs with fun activities</p>
+                </a>
+                <a href="{{ url_for('kg_numbers') }}" class="game-card kg">
+                    <h3>🔢 Number Magic</h3>
+                    <p>Counting and basic numbers</p>
+                </a>
+                <a href="{{ url_for('kg_rhymes') }}" class="game-card kg">
+                    <h3>🎵 Rhyme Time</h3>
+                    <p>Popular nursery rhymes and songs</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Class 1 Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">📘 Class 1 Games (Age 6)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('class1_math') }}" class="game-card math">
+                    <h3>➕ Basic Math</h3>
+                    <p>Addition, subtraction up to 20</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Class 2 Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">📗 Class 2 Games (Age 7)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('class2_math') }}" class="game-card math">
+                    <h3>➗ Math Fun</h3>
+                    <p>Addition, subtraction up to 100</p>
+                </a>
+                <a href="{{ url_for('class2_english') }}" class="game-card english">
+                    <h3>📖 English Basics</h3>
+                    <p>Simple words and sentences</p>
+                </a>
+                <a href="{{ url_for('class2_science') }}" class="game-card science">
+                    <h3>🌱 Science World</h3>
+                    <p>Plants, animals and environment</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Class 3 Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">📕 Class 3 Games (Age 8)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('class3_math') }}" class="game-card math">
+                    <h3>✖️ Advanced Math</h3>
+                    <p>Multiplication and division</p>
+                </a>
+                <a href="{{ url_for('class3_english') }}" class="game-card english">
+                    <h3>📝 English Grammar</h3>
+                    <p>Basic grammar and vocabulary</p>
+                </a>
+                <a href="{{ url_for('class3_science') }}" class="game-card science">
+                    <h3>🔬 Science Explorer</h3>
+                    <p>Human body and materials</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Class 4 Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">📓 Class 4 Games (Age 9)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('class4_math') }}" class="game-card math">
+                    <h3>🧮 Math Challenge</h3>
+                    <p>Fractions and decimals</p>
+                </a>
+                <a href="{{ url_for('class4_english') }}" class="game-card english">
+                    <h3>📚 English Stories</h3>
+                    <p>Reading comprehension</p>
+                </a>
+                <a href="{{ url_for('class4_science') }}" class="game-card science">
+                    <h3>⚡ Science Facts</h3>
+                    <p>Electricity and magnets</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Class 5 Section -->
+        <div class="grade-section">
+            <h2 class="grade-title">📔 Class 5 Games (Age 10)</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('class5_math') }}" class="game-card math">
+                    <h3>📊 Advanced Math</h3>
+                    <p>Geometry and measurements</p>
+                </a>
+                <a href="{{ url_for('class5_english') }}" class="game-card english">
+                    <h3>📖 English Master</h3>
+                    <p>Creative writing and grammar</p>
+                </a>
+                <a href="{{ url_for('class5_science') }}" class="game-card science">
+                    <h3>🌍 Science Universe</h3>
+                    <p>Solar system and forces</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Access to Main Games -->
+        <div class="grade-section">
+            <h2 class="grade-title">⚡ Quick Game Access</h2>
+            <div class="subject-grid">
+                <a href="{{ url_for('math_game') }}" class="game-card math">
+                    <h3>🎯 Math Game</h3>
+                    <p>General math practice for all levels</p>
+                </a>
+                <a href="{{ url_for('english_game') }}" class="game-card english">
+                    <h3>📝 English Game</h3>
+                    <p>Vocabulary and grammar practice</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Guru - Class 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); min-height: 100vh;">
+    <div class="container py-4">
+        <a href="/class_games/class3" class="btn btn-light mb-3">Back to Class 3 Games</a>
+        
+        <div class="card">
+            <div class="card-body text-center">
+                <h1>📚 Grammar Guru</h1>
+                <p>Practice nouns, verbs, and adjectives!</p>
+                
+                <div class="mb-4">
+                    <h3>Identify the noun in this sentence:</h3>
+                    <h4 class="text-primary">"The cat jumped over the fence."</h4>
+                    
+                    <div class="btn-group-vertical mt-3">
+                        <button class="btn btn-outline-primary" onclick="checkGrammar('cat', true)">cat</button>
+                        <button class="btn btn-outline-primary" onclick="checkGrammar('jumped', false)">jumped</button>
+                        <button class="btn btn-outline-primary" onclick="checkGrammar('over', false)">over</button>
+                        <button class="btn btn-outline-primary" onclick="checkGrammar('the', false)">the</button>
+                    </div>
+                </div>
+                
+                <div id="grammarResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkGrammar(answer, isCorrect) {
+            if (isCorrect) {
+                document.getElementById('grammarResult').innerHTML = `
+                    <div class="alert alert-success">
+                        ✅ Correct! "cat" is a noun (naming word)!
+                    </div>
+                `;
+            } else {
+                document.getElementById('grammarResult').innerHTML = `
+                    <div class="alert alert-danger">
+                        ❌ Try again! Nouns are naming words for people, places, or things.
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

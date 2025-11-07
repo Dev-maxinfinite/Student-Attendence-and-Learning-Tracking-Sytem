@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Challenge - EduTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+        
+        .nav-back {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .question-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .option-btn {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .option-btn.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        .option-btn.wrong {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .score-board {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        
+        .student-info {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <a href="/games_dashboard" class="nav-back">
+            <i class="fas fa-arrow-left"></i> Back to Games
+        </a>
+
+        <div class="game-container">
+            <!-- Game Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-5 fw-bold text-primary">🧮 Math Challenge</h1>
+                <p class="lead">Solve the problems correctly to earn points!</p>
+            </div>
+
+            <!-- Student Info -->
+            <div class="student-info">
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="number" class="form-control" id="studentId" placeholder="Enter Student ID">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="studentName" placeholder="Enter Your Name">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Board -->
+            <div class="score-board">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Score: <span id="score">0</span></h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Level: <span id="level">1</span></h5>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Time: <span id="timer" class="timer">60</span>s</h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="question-box">
+                <h4>Solve this Math Problem:</h4>
+                <div class="question-text" id="question">
+                    5 + 3 = ?
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options-grid" id="optionsContainer">
+                <!-- Options will be generated here -->
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedback" class="text-center mb-3" style="min-height: 50px;"></div>
+
+            <!-- Controls -->
+            <div class="text-center">
+                <button class="btn btn-success btn-lg" onclick="nextQuestion()" id="nextBtn" style="display: none;">
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="startGame()" id="startBtn">
+                    Start Game <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let currentLevel = 1;
+        let timeLeft = 60;
+        let timerInterval;
+        let currentQuestion = {};
+        let gameStarted = false;
+
+        const mathQuestions = [
+            { question: "5 + 3 = ?", options: ["7", "8", "9", "6"], answer: 1 },
+            { question: "12 - 4 = ?", options: ["6", "7", "8", "9"], answer: 2 },
+            { question: "6 × 7 = ?", options: ["42", "36", "48", "54"], answer: 0 },
+            { question: "24 ÷ 3 = ?", options: ["6", "7", "8", "9"], answer: 2 },
+            { question: "15 + 25 = ?", options: ["35", "40", "45", "50"], answer: 1 },
+            { question: "50 - 17 = ?", options: ["33", "32", "34", "31"], answer: 0 },
+            { question: "9 × 8 = ?", options: ["72", "64", "81", "63"], answer: 0 },
+            { question: "56 ÷ 7 = ?", options: ["6", "7", "8", "9"], answer: 2 },
+            { question: "125 + 75 = ?", options: ["190", "200", "210", "195"], answer: 1 },
+            { question: "13 × 4 = ?", options: ["48", "50", "52", "54"], answer: 2 }
+        ];
+
+        function startGame() {
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            if (!studentId || !studentName) {
+                alert('Please enter your Student ID and Name to start the game!');
+                return;
+            }
+
+            gameStarted = true;
+            currentScore = 0;
+            currentLevel = 1;
+            timeLeft = 60;
+            
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('score').textContent = currentScore;
+            document.getElementById('level').textContent = currentLevel;
+            
+            startTimer();
+            generateQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function generateQuestion() {
+            const randomIndex = Math.floor(Math.random() * mathQuestions.length);
+            currentQuestion = mathQuestions[randomIndex];
+            
+            document.getElementById('question').textContent = currentQuestion.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('feedback').innerHTML = '';
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (!gameStarted) return;
+            
+            const options = document.querySelectorAll('.option-btn');
+            const correctIndex = currentQuestion.answer;
+            
+            options.forEach((btn, index) => {
+                if (index === correctIndex) {
+                    btn.classList.add('correct');
+                }
+                if (index === selectedIndex && index !== correctIndex) {
+                    btn.classList.add('wrong');
+                }
+                btn.disabled = true;
+            });
+            
+            if (selectedIndex === correctIndex) {
+                currentScore += 10;
+                document.getElementById('score').textContent = currentScore;
+                document.getElementById('feedback').innerHTML = 
+                    '<div class="alert alert-success">✅ Correct! Great job!</div>';
+                
+                // Level up every 30 points
+                if (currentScore % 30 === 0) {
+                    currentLevel++;
+                    document.getElementById('level').textContent = currentLevel;
+                    document.getElementById('feedback').innerHTML += 
+                        '<div class="alert alert-info">🎉 Level Up! You reached level ' + currentLevel + '!</div>';
+                }
+            } else {
+                document.getElementById('feedback').innerHTML = 
+                    '<div class="alert alert-danger">❌ Incorrect. Try again!</div>';
+            }
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            generateQuestion();
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            gameStarted = false;
+            
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            
+            // Save score to database
+            fetch('/save_game_score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    student_id: studentId,
+                    name: studentName,
+                    game: 'Math Challenge',
+                    subject: 'Mathematics',
+                    score: currentScore,
+                    level: currentLevel,
+                    time_spent: 60 - timeLeft
+                })
+            });
+            
+            document.getElementById('feedback').innerHTML = 
+                `<div class="alert alert-info text-center">
+                    <h4>Game Over!</h4>
+                    <p>Final Score: <strong>${currentScore}</strong></p>
+                    <p>Level Reached: <strong>${currentLevel}</strong></p>
+                    <p>Your score has been saved!</p>
+                    <button class="btn btn-warning" onclick="startGame()">Play Again</button>
+                </div>`;
+        }
+
+        // Initialize first question
+        generateQuestion();
+    </script>
+</body>
+</html>

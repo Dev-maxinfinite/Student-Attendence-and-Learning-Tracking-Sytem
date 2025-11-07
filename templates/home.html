@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Smart School Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .module-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white;
+            min-height: 200px;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .btn-module {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .btn-module:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .welcome-text {
+            font-size: 1.2em;
+            color: white;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        /* Stats Grid Styling */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-item.students { border-left-color: #4361ee; }
+        .stat-item.attendance { border-left-color: #4cc9f0; }
+        .stat-item.rate { border-left-color: #f8961e; }
+        .stat-item.games { border-left-color: #f72585; }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap"></i> EduTrack
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt"></i> Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <div class="hero-section text-white">
+            <h1 class="display-4 fw-bold mb-4">🎓 Smart School Management System</h1>
+            <p class="welcome-text">
+                Complete solution for student attendance tracking, progress monitoring, and academic analytics. 
+                Manage everything from QR-based attendance to detailed performance reports.
+            </p>
+
+            <!-- Real-time Stats Section -->
+            <div class="mt-5">
+                <h3 class="text-center mb-4">📊 Real-time System Statistics</h3>
+                <div class="stats-grid" id="statsContainer">
+                    <div class="stat-item students">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-title">Total Students</div>
+                    </div>
+                    <div class="stat-item attendance">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="presentToday">0</div>
+                        <div class="stat-title">Present Today</div>
+                    </div>
+                    <div class="stat-item rate">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value" id="attendanceRate">0%</div>
+                        <div class="stat-title">Attendance Rate</div>
+                    </div>
+                    <div class="stat-item games">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-value" id="totalGames">0</div>
+                        <div class="stat-title">Games Played</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Modules -->
+        <div class="row">
+            <!-- Module 1: QR Attendance -->
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="module-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>QR Attendance</h3>
+                    <p>Quick and efficient attendance marking using QR code technology</p>
+                    <div class="mt-3">
+                        <a href="/scanner" class="btn-module">Start Scanner</a>
+                        <a href="/dashboard" class="btn-module">View Reports</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2: Student Progress -->
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Student Progress</h3>
+                    <p>Track academic performance, grades, and learning analytics</p>
+                    <div class="mt-3">
+                        <a href="/progress_dashboard" class="btn-module">Analytics</a>
+                        <a href="/add_progress" class="btn-module">Add Progress</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3: Educational Games -->
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="module-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Learning Games</h3>
+                    <p>Interactive educational games for better learning experience</p>
+                    <div class="mt-3">
+                        <a href="/games_dashboard" class="btn-module">Play Games</a>
+                        <a href="/game_scores" class="btn-module">View Scores</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="text-white text-center mb-4">📊 System Features</h2>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-user-check text-primary fa-2x mb-3"></i>
+                    <h5>Smart Attendance</h5>
+                    <p>QR-based attendance with real-time tracking</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-analytics text-success fa-2x mb-3"></i>
+                    <h5>Progress Analytics</h5>
+                    <p>Detailed reports and performance analysis</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-puzzle-piece text-warning fa-2x mb-3"></i>
+                    <h5>Educational Games</h5>
+                    <p>Subject-based learning games</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <i class="fas fa-download text-info fa-2x mb-3"></i>
+                    <h5>Data Export</h5>
+                    <p>Export all data in CSV format</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-white mt-5 py-4">
+            <p>&copy; 2024 EduTrack - Smart School Management System</p>
+            <small>Version 2.0 | All modules active</small>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load real-time stats
+        function loadStats() {
+            console.log("Loading statistics...");
+            
+            fetch('/api/dashboard_stats')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(stats => {
+                    console.log("Stats received:", stats);
+                    
+                    document.getElementById('totalStudents').textContent = stats.total_students || 0;
+                    document.getElementById('presentToday').textContent = stats.present_today || 0;
+                    document.getElementById('attendanceRate').textContent = (stats.attendance_rate || 0) + '%';
+                    document.getElementById('totalGames').textContent = stats.total_game_scores || 0;
+                })
+                .catch(error => {
+                    console.error('Error loading stats:', error);
+                    // Set default values if error
+                    document.getElementById('totalStudents').textContent = '0';
+                    document.getElementById('presentToday').textContent = '0';
+                    document.getElementById('attendanceRate').textContent = '0%';
+                    document.getElementById('totalGames').textContent = '0';
+                });
+        }
+
+        // Add animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.module-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Load stats when page loads
+            loadStats();
+            
+            // Refresh stats every 30 seconds
+            setInterval(loadStats, 30000);
+        });
+
+        // Add loading animation
+        function showLoading() {
+            const stats = ['totalStudents', 'presentToday', 'attendanceRate', 'totalGames'];
+            stats.forEach(stat => {
+                document.getElementById(stat).innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            });
+        }
+    </script>
+</body>
+</html>
